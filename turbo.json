@@ -1,0 +1,45 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "ui": "tui",
+    "tasks": {
+        "build": {
+            "dependsOn": ["^build"],
+            "inputs": ["$TURBO_DEFAULT$", ".env*"],
+            "outputs": ["dist/**"],
+            "env": [
+                "DATABASE_URL",
+                "POSTGRES_URI",
+                "PAYLOAD_SECRET",
+                "S3_BUCKET",
+                "S3_ACCESS_KEY_ID",
+                "S3_SECRET_ACCESS_KEY",
+                "S3_REGION",
+                "S3_ENDPOINT",
+                "CONFIRMO_API_KEY",
+                "CONFIRMO_CALLBACK_PASSWORD",
+                "INAPP_ORDERS_SECRET_KEY",
+                "PAYTIKO_CORE_URL",
+                "PAYTIKO_MERCHANT_SECRET",
+                "PAYTIKO_ENV",
+                "PAYTIKO_MERCHANT_ID",
+                "BRIDGERPAY_API_URL",
+                "BRIDGERPAY_EMBED_URL",
+                "BRIDGERPAY_API_KEY",
+                "BRIDGERPAY_CASHIER_KEY",
+                "BRIDGERPAY_USERNAME",
+                "BRIDGERPAY_PASSWORD",
+                "BRIDGERPAY_ENV"
+            ]
+        },
+        "lint": {
+            "dependsOn": ["^lint"]
+        },
+        "check-types": {
+            "dependsOn": ["^check-types"]
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        }
+    }
+}
